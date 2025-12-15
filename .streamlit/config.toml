@@ -1,0 +1,3 @@
+[client]
+# Hide toolbar (removes Deploy button)
+toolbarMode = "minimal"

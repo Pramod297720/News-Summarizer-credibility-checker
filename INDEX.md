@@ -72,7 +72,6 @@ Original project documentation with:
 - Tech stack
 - Credibility formula
 - How to use the dashboard
-- Deployment tips
 
 ---
 

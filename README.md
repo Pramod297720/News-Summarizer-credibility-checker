@@ -1,4 +1,4 @@
-# 📰 AI-Driven Nepali News Credibility Checker
+# 📰 NewsVeritas — AI-Driven Nepali News Credibility Checker
 
 Final-year research project that demonstrates how AI + fact-check APIs can reduce misinformation in Nepali media. Paste any article URL and the dashboard will:
 
@@ -79,6 +79,8 @@ Project layout:
    ```env
    GEMINI_API_KEY=your-google-ai-studio-key
    GOOGLE_FACT_CHECK_API_KEY=optional-google-key
+   # Optional: Newsdata.io key to enable the News section (latest Nepali headlines filtered by credibility > 60)
+   NEWSDATA_API_KEY=your-newsdata-io-key
    ```
 
 5. **Launch the dashboard**
@@ -100,9 +102,35 @@ For detailed Windows setup, see [SETUP_GUIDE.md](./SETUP_GUIDE.md).
 - ❌ `No module named pip` → Run: `python -m ensurepip --upgrade`
 - ❌ `GEMINI_API_KEY is required` → Set: `$env:GEMINI_API_KEY = "your_key"`
 - ❌ `torch` install fails → Use CPU-only: `pip install torch --index-url https://download.pytorch.org/whl/cpu`
+- ❌ `newspaper3k` install fails with version mismatch → Install the latest compatible package directly: `python -m pip install newspaper3k==0.2.8` and then re-run `python -m pip install -r requirements.txt`.
 - ❌ Cross-source evidence errors → Ensure `deep-translator` installed: `pip install deep-translator` (optional)
 
 ---
+
+## 🧾 Automated run scripts
+
+To make it easier to set up the environment and run the app, the project provides the following helper scripts:
+
+- `run.ps1` — Windows PowerShell script that creates/activates a venv, installs dependencies, copies `.env.template` into a `.env` (if missing), runs `diagnose.py` (optional), and launches Streamlit.
+- `run.sh` — Linux/macOS Bash script with similar behavior.
+
+Usage (PowerShell):
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\.venv\Scripts\Activate.ps1
+.\run.ps1
+### Caching
+
+The app caches per-URL analysis results in `cache/analysis_cache.json` for 24 hours by default. If you'd like to re-run a live analysis and bypass the cache, click the **Refresh (re-run live checks)** button in the app when viewing a result, or clear the cache file under `cache/`.
+
+```
+
+Usage (Linux/macOS):
+```bash
+chmod +x ./run.sh
+./run.sh
+```
+
 
 ## 🧠 Credibility Formula
 
@@ -129,14 +157,26 @@ Output labels:
    - Tabs for **Summary**, **Credibility Radar** (bar chart + bias chips), **Evidence** (cards per similar article), **Fact-checks** (reviewer citations).
 3. Add more URLs to grow your vector memory; subsequent analyses become richer.
 
----
+> **Note:** Authentication (Sign In / Sign Up) is disabled by default in this development release to simplify onboarding. You can re-enable authentication by restoring the `require_auth()` logic in `app.py` and populating `DATABASE_URL` / `users.json`.
 
-## 🧭 Deployment & Storage Tips
+### Quick 'True / False' verdict
 
-- No Hugging Face caches needed anymore—Gemini handles NLP remotely.
-- Keep `HF_HOME` unset; we don’t download large checkpoints.
-- Clear `chroma_db/` to reclaim disk if you want a fresh knowledge base.
-- Document Gemini API usage & quotas in your thesis/report.
+The app now displays a clear, color-coded verdict in the Overview: **Likely True**, **Likely False**, **Potentially Misleading** or **Needs manual review**. The verdict is derived from the following:
+
+- Prioritize live `fact-check` results when available (True/Mostly True → Likely True; False/Mostly False → Likely False)
+- Otherwise, the `credibility` score thresholds map to verdicts (>=80 Likely True; 60–79 Needs review; 40–59 Potentially Misleading; <40 Likely False)
+
+Each verdict shows a confidence percentage and a short list of reasons (fact-check summary, cross-source corroboration, and bias flags). This is intended to make it quicker and easier for readers to evaluate the article at-a-glance.
+
+### Evidence layout
+
+Evidence cards are now shown in a two-column grid for readability, with article title, domain, reliability estimate, and snippet. Use the **Open article** link to read the supporting article in a separate tab.
+
+### Visual updates & filters
+
+- The credibility score is now shown as a circular visual in the Credibility tab alongside the bar chart and color-coded for red/amber/green thresholds.
+- The Evidence tab now supports a **Trusted only** filter and you can select the number of columns (2 or 3) to control layout and improve readability.
+- Evidence cards show the site's favicon and an `Open article ↗` link for quick verification.
 
 ---
 
@@ -150,6 +190,10 @@ Output labels:
 ---
 
 ## 📄 License
+.venv\Scripts\activate
+streamlit run app.py
 
-MIT License © Boddu Sri Vishnu
+MIT License © Rishan Shrestha 
+
+
 

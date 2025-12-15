@@ -65,6 +65,15 @@ def add_to_db(title: str, text: str, metadata: Optional[Dict[str, Any]] = None) 
 
 def get_similar_articles(query: str, k: int = 3) -> List[Document]:
     try:
-        return db.similarity_search(query, k=k)
+        # Use similarity_search_with_score to get (doc, score) pairs
+        results = db.similarity_search_with_score(query, k=k)
+        docs = []
+        for doc, score in results:
+            # Attach similarity score to metadata
+            if not hasattr(doc, 'metadata') or doc.metadata is None:
+                doc.metadata = {}
+            doc.metadata['similarity'] = score
+            docs.append(doc)
+        return docs
     except ValueError:
         return []

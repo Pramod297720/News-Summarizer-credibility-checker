@@ -1,6 +1,7 @@
 # 🚀 Complete Setup Guide for Windows PowerShell
 
 ## Prerequisites
+
 - Python 3.10+ (verify: `python --version`)
 - Internet connection for API keys and model downloads
 - ~2GB free disk space (for Gemini embeddings cache)
@@ -39,10 +40,12 @@ python -m pip install -r requirements.txt
 ### Troubleshooting `pip install` failures:
 
 **Problem: `No module named pip`**
+
 - Run: `python -m ensurepip --upgrade`
 - If that fails, download `get-pip.py` from https://bootstrap.pypa.io/get-pip.py and run: `python .\get-pip.py`
 
 **Problem: PyTorch fails to install (large file, slow)**
+
 - PyTorch can be 500MB+. If it fails:
   ```powershell
   # Remove torch from requirements, install CPU-only version
@@ -51,6 +54,7 @@ python -m pip install -r requirements.txt
 - Or use: `python -m pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu`
 
 **Problem: `transformers` or `sentence-transformers` fail**
+
 - These are optional for the cross-source evidence feature. You can continue without them initially:
   ```powershell
   python -m pip install -r requirements.txt --ignore-installed transformers
@@ -77,6 +81,7 @@ GEMINI_EMBED_MODEL=text-embedding-004
 ```
 
 **For PowerShell (one-time per session):**
+
 ```powershell
 # Set environment variable temporarily
 $env:GEMINI_API_KEY = "your_key_here"
@@ -107,6 +112,7 @@ python -m streamlit run app.py
 ```
 
 **Expected Output:**
+
 ```
   You can now view your Streamlit app in your browser.
 
@@ -121,35 +127,47 @@ Open **http://localhost:8501** in your browser.
 ## Common Issues & Fixes
 
 ### ❌ Error: `ModuleNotFoundError: No module named 'streamlit'`
-**Fix:** 
+
+**Fix:**
+
 - Confirm venv is activated (prompt shows `(.venv)`).
 - Reinstall: `python -m pip install streamlit`
 
 ### ❌ Error: `GEMINI_API_KEY is required for embeddings`
+
 **Fix:**
+
 1. Verify `.env` file exists in repo root with `GEMINI_API_KEY=...`
 2. Or set in PowerShell: `$env:GEMINI_API_KEY = "your_key"`
 3. Restart Streamlit: `python -m streamlit run app.py`
 
 ### ❌ Error: `No module named deep_translator` (cross-source evidence tab)
+
 **Fix:**
+
 - This is optional. The app falls back gracefully.
 - To enable bilingual snippets: `python -m pip install deep-translator`
 
 ### ❌ Error: `Permission denied` on `.venv\Scripts\Activate.ps1`
+
 **Fix:**
+
 ```powershell
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
 .\.venv\Scripts\Activate.ps1
 ```
 
 ### ❌ Error: `torch` or `transformers` installation hangs/fails
+
 **Fix:**
+
 - Use CPU-only PyTorch: `python -m pip install torch --index-url https://download.pytorch.org/whl/cpu`
 - Or skip for now and add later.
 
 ### ❌ Error: `chromadb` import fails or `chroma_db` folder corrupted
+
 **Fix:**
+
 ```powershell
 # Clear the vector store
 Remove-Item -Recurse -Force .\chroma_db\
@@ -175,6 +193,7 @@ python -m streamlit run app.py
 ## Optional: Global Streamlit (Not Recommended)
 
 If you want `streamlit` available globally (outside venv):
+
 ```powershell
 # Install globally
 python -m pip install streamlit
@@ -189,11 +208,13 @@ streamlit run app.py
 
 ## Next Steps
 
-1. **Test with a sample URL:** 
+1. **Test with a sample URL:**
+
    - Open the app and paste: `https://www.onlinekhabar.com/`
    - Click "Run credibility scan"
 
 2. **Add reference articles** (to improve cross-source evidence):
+
    - Paste multiple Nepali news URLs
    - The app stores them in `chroma_db/`
 
@@ -227,6 +248,7 @@ Stop-Process -Name streamlit -Force
 ## Support / Troubleshooting
 
 If you hit an error not listed here:
+
 1. Copy the **full error message** (from terminal or Streamlit UI).
 2. Check your `.env` file: `type .\.env` (mask your API key).
 3. Run diagnostics: `python -V; pip list | grep -E 'streamlit|langchain|chromadb|google'`
@@ -241,3 +263,15 @@ If you hit an error not listed here:
 - LangChain: https://python.langchain.com/
 - ChromaDB: https://docs.trychroma.com/
 
+database ' POstsql
+
+create new dataabse name Rishan
+
+CREATE TABLE IF NOT EXISTS users (
+id SERIAL PRIMARY KEY,
+email VARCHAR(320) UNIQUE NOT NULL,
+display_name VARCHAR(120) NOT NULL DEFAULT 'User',
+password_hash VARCHAR(255) NOT NULL,
+is_admin BOOLEAN DEFAULT FALSE,
+is_active BOOLEAN DEFAULT TRUE
+);
