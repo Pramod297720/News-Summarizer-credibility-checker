@@ -77,7 +77,7 @@ GEMINI_API_KEY=your_key_here
 GOOGLE_API_KEY=your_key_here
 GOOGLE_FACT_CHECK_API_KEY=optional_key_here
 GEMINI_SUMMARY_MODEL=gemini-1.5-flash
-GEMINI_EMBED_MODEL=text-embedding-004
+GEMINI_EMBED_MODEL=embedding-001
 ```
 
 **For PowerShell (one-time per session):**
@@ -209,12 +209,10 @@ streamlit run app.py
 ## Next Steps
 
 1. **Test with a sample URL:**
-
    - Open the app and paste: `https://www.onlinekhabar.com/`
    - Click "Run credibility scan"
 
 2. **Add reference articles** (to improve cross-source evidence):
-
    - Paste multiple Nepali news URLs
    - The app stores them in `chroma_db/`
 

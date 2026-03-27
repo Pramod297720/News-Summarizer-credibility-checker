@@ -21,13 +21,13 @@ Final-year research project that demonstrates how AI + fact-check APIs can reduc
 
 ## 🛠️ Tech Stack
 
-| Layer | Tools |
-|-------|-------|
-| UI & charts | `streamlit`, custom CSS |
+| Layer             | Tools                                                            |
+| ----------------- | ---------------------------------------------------------------- |
+| UI & charts       | `streamlit`, custom CSS                                          |
 | Article ingestion | `newspaper3k`, `readability-lxml`, `BeautifulSoup`, `langdetect` |
-| NLP intelligence | `google-generativeai` (Gemini 1.5 Flash + text-embedding-004) |
-| Evidence store | `langchain`, `chromadb` |
-| Fact-checking | Google Fact Check Tools API + keyword bias heuristics |
+| NLP intelligence  | `google-generativeai` (Gemini 1.5 Flash + embedding-001)         |
+| Evidence store    | `langchain`, `chromadb`                                          |
+| Fact-checking     | Google Fact Check Tools API + keyword bias heuristics            |
 
 Project layout:
 
@@ -49,33 +49,36 @@ Project layout:
 ### Quick Start (All Platforms)
 
 1. **Clone + enter repo**
+
    ```bash
    git clone https://github.com/your-username/news-analyser-credibility-checker-with-Hugging-face.git
    cd news-analyser-credibility-checker-with-Hugging-face
    ```
 
 2. **Create virtual environment (recommended)**
+
    ```bash
    python -m venv .venv
-   
+
    # Linux / macOS
    source .venv/bin/activate
-   
+
    # Windows PowerShell
    Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
    .\.venv\Scripts\Activate.ps1
    ```
 
 3. **Install dependencies**
+
    ```bash
    python -m pip install --upgrade pip
    pip install -r requirements.txt
    ```
 
 4. **Configure API keys (create `.env`)**
-   
+
    Get your **Gemini API key** from https://aistudio.google.com/app/apikeys
-   
+
    ```env
    GEMINI_API_KEY=your-google-ai-studio-key
    GOOGLE_FACT_CHECK_API_KEY=optional-google-key
@@ -84,9 +87,11 @@ Project layout:
    ```
 
 5. **Launch the dashboard**
+
    ```bash
    python -m streamlit run app.py
    ```
+
    Opens at: http://localhost:8501
 
 6. **Seed the evidence store (optional)**
@@ -98,6 +103,7 @@ Project layout:
 For detailed Windows setup, see [SETUP_GUIDE.md](./SETUP_GUIDE.md).
 
 **Common issues:**
+
 - ❌ `streamlit: The term 'streamlit' is not recognized` → Activate venv: `.\.venv\Scripts\Activate.ps1`
 - ❌ `No module named pip` → Run: `python -m ensurepip --upgrade`
 - ❌ `GEMINI_API_KEY is required` → Set: `$env:GEMINI_API_KEY = "your_key"`
@@ -115,6 +121,7 @@ To make it easier to set up the environment and run the app, the project provide
 - `run.sh` — Linux/macOS Bash script with similar behavior.
 
 Usage (PowerShell):
+
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\.venv\Scripts\Activate.ps1
@@ -126,21 +133,22 @@ The app caches per-URL analysis results in `cache/analysis_cache.json` for 24 ho
 ```
 
 Usage (Linux/macOS):
+
 ```bash
 chmod +x ./run.sh
 ./run.sh
 ```
 
-
 ## 🧠 Credibility Formula
 
-| Component | Weight | Data source |
-|-----------|--------|-------------|
-| Fact-check verdicts | 45 % | Google Fact Check Tools API (fall back to heuristic 55 % when unavailable) |
-| Cross-source corroboration | 35 % | Gemini embeddings + ChromaDB trusted outlets |
-| Bias health | 20 % | Nepali/English keyword lexicons penalize sensational tone |
+| Component                  | Weight | Data source                                                                |
+| -------------------------- | ------ | -------------------------------------------------------------------------- |
+| Fact-check verdicts        | 45 %   | Google Fact Check Tools API (fall back to heuristic 55 % when unavailable) |
+| Cross-source corroboration | 35 %   | Gemini embeddings + ChromaDB trusted outlets                               |
+| Bias health                | 20 %   | Nepali/English keyword lexicons penalize sensational tone                  |
 
 Output labels:
+
 - **Likely credible** ≥ 80 / 100
 - **Needs manual review** 60–79
 - **Potentially misleading** 40–59
@@ -190,10 +198,8 @@ Evidence cards are now shown in a two-column grid for readability, with article 
 ---
 
 ## 📄 License
+
 .venv\Scripts\activate
 streamlit run app.py
 
-MIT License © Rishan Shrestha 
-
-
-
+MIT License © Rishan Shrestha
