@@ -201,5 +201,3 @@ Evidence cards are now shown in a two-column grid for readability, with article 
 
 .venv\Scripts\activate
 streamlit run app.py
-
-MIT License © Rishan Shrestha
